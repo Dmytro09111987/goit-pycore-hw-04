@@ -29,18 +29,18 @@ def direct_for_work_proj(directory: Path, prefix: str = "") -> None:
 
 def main() -> None:
     if len(sys.argv) < 2:
-        print(f"{Fore.RED}Помилка: Не передано шлях до директорії.")
-        print(f"{Fore.YELLOW}Використання: python main.py <шлях_до_директорії>")
+        print(f"{Fore.RED}ERROR: Directory path not provided")
+        print(f"{Fore.YELLOW}Usage: python main.py <path_to_directory>")
         sys.exit(1)
 
     input_path = Path(sys.argv[1]).resolve()
 
     if not input_path.exists():
-        print(f"{Fore.RED}Помилка: Вказаний шлях '{sys.argv[1]}' не існує.")
+        print(f"{Fore.RED}ERROR: The specified path '{sys.argv[1]}' does not exist.")
         sys.exit(1)
 
     if not input_path.is_dir():
-        print(f"{Fore.RED}Помилка: Шлях '{sys.argv[1]}' не веде до директорії.")
+        print(f"{Fore.RED}ERROR: The path '{sys.argv[1]}' does not lead to a directory.")
         sys.exit(1)
 
     print(f"📦 {Fore.CYAN}{Style.BRIGHT}{input_path.name}")
